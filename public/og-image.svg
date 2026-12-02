@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="DevNet Krillion — cosmic trivia for developers">
+  <defs>
+    <radialGradient id="nebula" cx="50%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#704DE2" stop-opacity="0.55" />
+      <stop offset="45%" stop-color="#74DDF4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#080B24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#704DE2" />
+      <stop offset="50%" stop-color="#D946EF" />
+      <stop offset="100%" stop-color="#74DDF4" />
+    </linearGradient>
+    <pattern id="stars" width="180" height="180" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="36" r="1.4" fill="#fff" opacity="0.8" />
+      <circle cx="120" cy="80" r="1.8" fill="#74DDF4" opacity="0.7" />
+      <circle cx="70" cy="140" r="1.2" fill="#B6A4FF" opacity="0.7" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#080B24" />
+  <rect width="1200" height="630" fill="url(#stars)" />
+  <rect width="1200" height="630" fill="url(#nebula)" />
+  <rect x="0" y="0" width="1200" height="6" fill="url(#beam)" />
+
+  <g transform="translate(150 150)">
+    <rect width="96" height="96" rx="24" fill="#17133B" stroke="#704DE2" stroke-width="3" />
+    <path d="M20 48h14l8-18 12 36 8-18h14" fill="none" stroke="#74DDF4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <text x="150" y="350" fill="#F7F8FF" font-family="Orbitron, Arial, sans-serif" font-size="76" font-weight="900" letter-spacing="3">DEVNET KRILLION</text>
+  <text x="152" y="410" fill="#74DDF4" font-family="Arial, sans-serif" font-size="30" letter-spacing="6">COSMIC TRIVIA FOR DEVELOPERS</text>
+  <text x="152" y="470" fill="#B7C0D9" font-family="Arial, sans-serif" font-size="24">7 questions · 25 seconds · rarity scores depth</text>
+</svg>

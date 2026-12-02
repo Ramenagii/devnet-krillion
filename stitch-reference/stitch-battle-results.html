@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Battle Results // DevNet Krillion</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Orbitron:wght@500;700;800;900&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#0e112a",
+            "on-tertiary": "#422c00",
+            "primary-fixed-dim": "#ccbeff",
+            "surface-variant": "#30334d",
+            "surface-tint": "#ccbeff",
+            "outline-variant": "#484554",
+            "on-secondary-fixed-variant": "#004e5b",
+            "background": "#0e112a",
+            "surface-container-high": "#252842",
+            "on-primary": "#350097",
+            "tertiary": "#f9bc48",
+            "on-tertiary-fixed-variant": "#5f4100",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed": "#a6eeff",
+            "tertiary-fixed-dim": "#f9bc48",
+            "on-error": "#690005",
+            "tertiary-fixed": "#ffdea9",
+            "outline": "#938ea0",
+            "on-tertiary-container": "#ffe7c4",
+            "inverse-on-surface": "#2b2e49",
+            "on-primary-container": "#efe7ff",
+            "on-tertiary-fixed": "#271900",
+            "on-primary-fixed-variant": "#4c1fbe",
+            "surface-container-highest": "#30334d",
+            "on-secondary-container": "#002f37",
+            "tertiary-container": "#8b6200",
+            "surface-container": "#1b1e37",
+            "secondary": "#6bd5ec",
+            "on-background": "#dfe0ff",
+            "on-surface-variant": "#cac3d7",
+            "on-secondary": "#00363f",
+            "error-container": "#93000a",
+            "surface-container-lowest": "#090c25",
+            "primary": "#ccbeff",
+            "on-surface": "#dfe0ff",
+            "on-primary-fixed": "#1e0060",
+            "error": "#ffb4ab",
+            "surface-bright": "#343752",
+            "primary-container": "#704de2",
+            "secondary-container": "#269eb4",
+            "on-secondary-fixed": "#001f25",
+            "secondary-fixed-dim": "#6bd5ec",
+            "primary-fixed": "#e7deff",
+            "surface-container-low": "#161933",
+            "inverse-primary": "#6540d6",
+            "surface-dim": "#0e112a",
+            "inverse-surface": "#dfe0ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "margin-sm": "1rem",
+            "gutter-sm": "1rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "label-md": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "display-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "display": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "orbitron": ["Orbitron", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-starfield {
+      background-image: radial-gradient(circle at 50% 20%, rgba(112, 77, 226, 0.15) 0%, transparent 60%),
+                        radial-gradient(circle at 85% 60%, rgba(107, 213, 236, 0.08) 0%, transparent 40%),
+                        radial-gradient(1.5px 1.5px at 40px 60px, rgba(247, 248, 255, 0.4), transparent),
+                        radial-gradient(1px 1px at 180px 120px, rgba(182, 164, 255, 0.5), transparent),
+                        radial-gradient(1.5px 1.5px at 280px 300px, rgba(116, 221, 244, 0.6), transparent),
+                        radial-gradient(1px 1px at 420px 220px, rgba(247, 248, 255, 0.3), transparent),
+                        radial-gradient(2px 2px at 680px 140px, rgba(244, 184, 68, 0.4), transparent);
+      background-size: 100% 100%, 100% 100%, 350px 350px, 450px 450px, 500px 500px, 400px 400px, 600px 600px;
+    }
+  </style>
+</head>
+<body class="bg-[#080B24] text-on-surface font-body-md text-body-md min-h-screen relative overflow-x-hidden custom-starfield flex flex-col selection:bg-primary-container selection:text-white">
+<!-- TopAppBar Component (from Shared Components JSON) -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md text-primary dark:text-primary docked full-width top-0 sticky z-50 border-b border-outline-variant/30 shadow-[0_0_20px_-4px_rgba(112,77,226,0.25)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-2xl" data-icon="graphic_eq">graphic_eq</span>
+<span class="font-headline-sm text-headline-sm tracking-wider uppercase text-on-surface dark:text-on-surface font-bold">DEVNET KRILLION</span>
+</div>
+<!-- Top Nav Badges / Actions -->
+<div class="flex items-center gap-4">
+<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-container-high text-secondary border border-outline-variant/40 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          CONSENSUS LOCKED
+        </span>
+<a class="px-3.5 py-1.5 rounded bg-primary-container text-white font-label-md text-label-md tracking-wider border border-primary/30 active:scale-95 transition-transform duration-150 hover:bg-opacity-90 shadow-[0_0_12px_rgba(112,77,226,0.5)]" href="#matrix">
+          BATTLE
+        </a>
+</div>
+</div>
+</header>
+<!-- Main Centered Layout -->
+<main class="w-full max-w-[960px] mx-auto px-4 py-8 flex-1 flex flex-col gap-8">
+<!-- Header Section -->
+<section class="flex flex-col items-center text-center space-y-4">
+<!-- Protocol Status Badge & Logo Icon -->
+<div class="flex items-center gap-3 flex-wrap justify-center">
+<img alt="DevNet Krillion waveform icon" class="w-8 h-8 rounded border border-primary/40 shadow-[0_0_10px_rgba(116,221,244,0.3)]" src="https://lh3.googleusercontent.com/aida/AEtjO1Uio-4dtWi4tKmmYZ4ThFG18PSpdmfOoPZMOPQFPwkA52ZXghp7ib_toHroxE-t6ALDpuFVsKJ6HUgqc2G60rkYaDMH448Wk3uMd2g-3NmL2jtnCfB17b7bd2u-_8JmbFA6Q5xScIdk3eyUni1Ir08r3J7RP0yWn4VnjN5zVdBjgT3it6GTmmm4EG0pZgM0sRjphs0Bz8hSF3FrIV_JphCGEr3FKk463vmhuRGDM21h8gMYaQ9Kyu86Qw"/>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-[#17133B]/80 backdrop-blur-md rounded border border-[#74DDF4]/40 font-label-sm text-label-sm text-[#74DDF4] shadow-[0_0_15px_rgba(116,221,244,0.15)]">
+<span class="w-2 h-2 rounded-full bg-[#74DDF4] animate-ping"></span>
+<span>TELEMETRY SYNCED // ROOM #KRL-882</span>
+</div>
+</div>
+<!-- Main Title -->
+<h1 class="font-orbitron font-black text-3xl sm:text-5xl tracking-wider text-white drop-shadow-[0_0_20px_rgba(112,77,226,0.6)]">
+        BATTLE COMPLETE
+      </h1>
+<!-- Sub-metadata Row -->
+<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-label-md text-label-md text-[#B7C0D9] bg-[#17133B]/50 px-4 py-2 rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="terminal">terminal</span>
+<span class="text-white">ROOM: #KRL-882</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-[#B6A4FF]" data-icon="schedule">schedule</span>
+<span>TIMESTAMP: 2025-05-18 21:42:09 UTC</span>
+</div>
+<span class="text-outline-variant hidden sm:inline">•</span>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="verified">verified</span>
+<span class="font-bold">7/7 CONSENSUS ROUNDS COMPLETED</span>
+</div>
+</div>
+</section>
+<!-- Operator Debrief Card -->
+<section class="bg-[#17133B]/80 backdrop-blur-md rounded-xl border border-[#74DDF4]/30 p-5 sm:p-6 shadow-[0_0_25px_-5px_rgba(112,77,226,0.45)] relative overflow-hidden">
+<!-- Radiant fiber-optic ambient line at top edge -->
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#74DDF4] to-[#704DE2]"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary-container/30 border border-primary/50 flex items-center justify-center text-primary shadow-[0_0_12px_rgba(112,77,226,0.3)]">
+<span class="material-symbols-outlined text-2xl" data-icon="neurology">neurology</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-[#F7F8FF]">@krill_operator</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-white font-label-sm text-label-sm font-bold">YOU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">Sub-Hadal Node Validator</p>
+</div>
+</div>
+<!-- Standing Badge -->
+<div class="flex items-center gap-3 bg-[#080B24]/70 px-4 py-2.5 rounded-lg border border-[#74DDF4]/40 self-start sm:self-auto">
+<div class="flex flex-col items-start sm:items-end">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Final Standing</span>
+<span class="font-orbitron font-extrabold text-xl text-[#74DDF4] flex items-center gap-1">
+              RANK #2 <span class="text-xs font-normal text-on-surface-variant font-label-sm">/ 16 Operators</span>
+</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-2xl" data-icon="military_tech">military_tech</span>
+</div>
+</div>
+<!-- Key Metrics Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 py-6">
+<!-- Metric 1: Depth -->
+<div class="bg-[#080B24]/60 p-3.5 rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-label-sm uppercase">Final Depth</span>
+<span class="material-symbols-outlined text-base text-secondary" data-icon="south">south</span>
+</div>
+<div class="font-orbitron font-bold text-2xl text-white">4,280<span class="text-sm font-normal text-secondary ml-0.5">m</span></div>
+<span class="font-label-sm text-label-sm text-[#B6A4FF] mt-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#B6A4FF]"></span>
+            Twilight Zone
+          </span>
+</div>
+<!-- Metric 2: Rarest Vector -->
+<div class="bg-[#080B24]/60 p-3.5 rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-label-sm uppercase">Rarest Vector</span>
+<span class="material-symbols-outlined text-base text-tertiary" data-icon="bolt">bolt</span>
+</div>
+<div class="font-orbitron font-bold text-xl text-tertiary">+380<span class="text-xs text-white ml-0.5">m</span></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 truncate" title="Verkle Vectors 3.4x">
+            Verkle Vectors 3.4x
+          </span>
+</div>
+<!-- Metric 3: Accuracy -->
+<div class="bg-[#080B24]/60 p-3.5 rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-label-sm uppercase">Accuracy</span>
+<span class="material-symbols-outlined text-base text-secondary" data-icon="target">target</span>
+</div>
+<div class="font-orbitron font-bold text-2xl text-white">85.7<span class="text-sm font-normal text-secondary">%</span></div>
+<span class="font-label-sm text-label-sm text-[#74DDF4] mt-1">6/7 Correct Rounds</span>
+</div>
+<!-- Metric 4: Consensus Streak -->
+<div class="bg-[#080B24]/60 p-3.5 rounded-lg border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="font-label-sm text-label-sm uppercase">Consensus Streak</span>
+<span class="material-symbols-outlined text-base text-tertiary" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div class="font-orbitron font-bold text-2xl text-white">4<span class="text-sm font-normal text-[#B6A4FF] ml-1">MAX</span></div>
+<span class="font-label-sm text-label-sm text-tertiary mt-1">Synapse Vector Streak</span>
+</div>
+</div>
+<!-- Progression Bar -->
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col gap-2">
+<div class="flex flex-wrap items-center justify-between font-label-md text-label-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="award_star">award_star</span>
+<span class="text-white font-semibold">Abyssal Cryptographer</span>
+<span class="text-xs text-tertiary px-1.5 py-0.2 bg-tertiary/10 border border-tertiary/30 rounded font-label-sm">NEXT BADGE</span>
+</div>
+<div class="text-[#B7C0D9]">
+<span class="text-white font-bold">3,420</span> / 4,500 XP <span class="text-secondary font-semibold">(76%)</span> <span class="text-[#74DDF4] font-bold ml-1">+840 XP allocated</span>
+</div>
+</div>
+<!-- Custom Dual-tone Linear Progress Meter -->
+<div class="h-2.5 w-full bg-[#080B24] rounded-full overflow-hidden p-[1px] border border-outline-variant/40">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container via-[#B6A4FF] to-secondary relative shadow-[0_0_12px_rgba(107,213,236,0.6)]" style="width: 76%;">
+<div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Leaderboard Table / Ranks -->
+<section class="flex flex-col gap-4" id="matrix">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<h2 class="font-orbitron font-bold text-xl sm:text-2xl text-white tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="grid_view">grid_view</span>
+            FINAL CONSENSUS MATRIX
+          </h2>
+<p class="font-label-sm text-label-sm text-outline tracking-widest uppercase mt-0.5">
+            SORTED BY DEPTH RECOVERY • 16 TOTAL NODES
+          </p>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-[#B7C0D9]">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Live Node Hash Verification
+        </div>
+</div>
+<!-- Table Wrapper -->
+<div class="bg-[#17133B]/60 backdrop-blur-md rounded-xl border border-outline-variant/30 overflow-hidden shadow-lg">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 bg-[#080B24]/80 font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<th class="py-3 px-4 w-16 text-center">Rank</th>
+<th class="py-3 px-4">Operator Node</th>
+<th class="py-3 px-4 text-right">Total Depth</th>
+<th class="py-3 px-4 hidden md:table-cell">Rarest Vector</th>
+<th class="py-3 px-4 text-right sm:text-left">Zone Attained</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-sm text-body-sm">
+<!-- Rank 1 (Victor) -->
+<tr class="hover:bg-surface-container-high/40 transition-colors bg-[#F4B844]/5">
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#F4B844]/20 border border-[#F4B844] text-[#F4B844] font-orbitron font-bold text-xs shadow-[0_0_10px_rgba(244,184,68,0.4)]">
+                    #1
+                  </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-[#F4B844]/20 border border-[#F4B844]/60 flex items-center justify-center text-[#F4B844]">
+<span class="material-symbols-outlined text-lg" data-icon="trophy">trophy</span>
+</div>
+<div>
+<div class="font-bold text-white flex items-center gap-1.5 flex-wrap">
+                        @cryptonaut_0x
+                        <span class="px-1.5 py-0.2 bg-[#F4B844]/20 text-[#F4B844] border border-[#F4B844]/40 rounded font-label-sm text-label-sm font-semibold tracking-wider">VICTOR</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">0x4a...e81c</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-orbitron font-bold text-white">
+                  4,820<span class="text-xs font-normal text-secondary ml-0.5">m</span>
+</td>
+<td class="py-3 px-4 hidden md:table-cell font-label-sm text-label-sm text-[#F4B844]">
+                  Verkle Vectors 3.4x
+                </td>
+<td class="py-3 px-4 text-right sm:text-left">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-primary-container/20 text-[#B6A4FF] border border-primary-container/40 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-[#704DE2]"></span>
+                    Midnight Zone
+                  </span>
+</td>
+</tr>
+<!-- Rank 2 (Current User Highlight) -->
+<tr class="bg-primary-container/15 border-y-2 border-[#74DDF4]/60 hover:bg-primary-container/25 transition-colors shadow-[0_0_20px_-3px_rgba(116,221,244,0.3)]">
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#74DDF4]/20 border border-[#74DDF4] text-[#74DDF4] font-orbitron font-bold text-xs shadow-[0_0_12px_rgba(116,221,244,0.5)]">
+                    #2
+                  </span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-primary-container/40 border border-secondary flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg" data-icon="neurology">neurology</span>
+</div>
+<div>
+<div class="font-bold text-white flex items-center gap-1.5 flex-wrap">
+                        @krill_operator
+                        <span class="px-1.5 py-0.2 bg-primary-container text-white border border-primary/50 rounded font-label-sm text-label-sm font-bold">YOU</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-mono">0x98...2f0a</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right font-orbitron font-bold text-[#74DDF4]">
+                  4,280<span class="text-xs font-normal text-white ml-0.5">m</span>
+</td>
+<td class="py-3.5 px-4 hidden md:table-cell font-label-sm text-label-sm text-[#74DDF4]">
+                  zk-SNARKs (PLONK) 2.8x
+                </td>
+<td class="py-3.5 px-4 text-right sm:text-left">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/40 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Twilight Zone
+                  </span>
+</td>
+</tr>
+<!-- Rank 3 (Bronze / Amber) -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#CD7F32]/20 border border-[#CD7F32] text-[#CD7F32] font-orbitron font-bold text-xs">
+                    #3
+                  </span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-[#CD7F32]/10 border border-[#CD7F32]/40 flex items-center justify-center text-[#CD7F32]">
+<span class="material-symbols-outlined text-lg" data-icon="terminal">terminal</span>
+</div>
+<div>
+<div class="font-bold text-white">@zk_validator</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">0x12...d430</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-orbitron font-bold text-white">
+                  3,950<span class="text-xs font-normal text-secondary ml-0.5">m</span>
+</td>
+<td class="py-3 px-4 hidden md:table-cell font-label-sm text-label-sm text-[#B7C0D9]">
+                  Bulletproofs 2.1x
+                </td>
+<td class="py-3 px-4 text-right sm:text-left">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/40 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Twilight Zone
+                  </span>
+</td>
+</tr>
+<!-- Rank 4 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center">
+<span class="font-orbitron font-bold text-xs text-outline">#4</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-lg" data-icon="deployed_code">deployed_code</span>
+</div>
+<div>
+<div class="font-bold text-[#F7F8FF]">@subhadal_node</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">0x37...a9ff</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-orbitron font-bold text-white">
+                  3,410<span class="text-xs font-normal text-secondary ml-0.5">m</span>
+</td>
+<td class="py-3 px-4 hidden md:table-cell font-label-sm text-label-sm text-[#B7C0D9]">
+                  Merkle Trie (1.5x)
+                </td>
+<td class="py-3 px-4 text-right sm:text-left">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface-container-high text-[#B7C0D9] border border-outline-variant/30 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    Sunlight Zone
+                  </span>
+</td>
+</tr>
+<!-- Rank 5 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-3 px-4 text-center">
+<span class="font-orbitron font-bold text-xs text-outline">#5</span>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-lg" data-icon="view_in_ar">view_in_ar</span>
+</div>
+<div>
+<div class="font-bold text-[#F7F8FF]">@zero_witness</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">0xcc...5510</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 text-right font-orbitron font-bold text-white">
+                  2,900<span class="text-xs font-normal text-secondary ml-0.5">m</span>
+</td>
+<td class="py-3 px-4 hidden md:table-cell font-label-sm text-label-sm text-[#B7C0D9]">
+                  Verkle Vectors (3.4x)
+                </td>
+<td class="py-3 px-4 text-right sm:text-left">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-surface-container-high text-[#B7C0D9] border border-outline-variant/30 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    Sunlight Zone
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Share Section -->
+<section class="flex flex-col gap-5 pt-4">
+<div class="text-center sm:text-left">
+<h2 class="font-orbitron font-bold text-xl text-white tracking-wide flex items-center justify-center sm:justify-start gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="share">share</span>
+          SHARE YOUR RESULT
+        </h2>
+<p class="font-body-sm text-body-sm text-[#B7C0D9] mt-1">
+          Broadcast your cryptometric depth verification to X, Farcaster, or Discord.
+        </p>
+</div>
+<!-- Scaled 1200x700 Share Card Preview -->
+<div class="relative w-full rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#17133B] via-[#0e112a] to-[#080B24] border border-[#74DDF4]/40 shadow-[0_0_35px_rgba(112,77,226,0.35)] overflow-hidden">
+<!-- Ambient Grid Background Lines inside preview card -->
+<div class="absolute inset-0 opacity-15 pointer-events-none bg-[linear-gradient(to_right,#74DDF4_1px,transparent_1px),linear-gradient(to_bottom,#74DDF4_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+<!-- Fiber-optic Corner Flare -->
+<div class="absolute -top-16 -right-16 w-36 h-36 bg-[#704DE2]/40 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-16 -left-16 w-36 h-36 bg-[#74DDF4]/20 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex flex-col justify-between gap-6">
+<!-- Top Row of Preview Card -->
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+<div class="flex items-center gap-3">
+<img alt="DevNet Krillion logo mark" class="w-10 h-10 rounded border border-[#74DDF4]/60" src="https://lh3.googleusercontent.com/aida/AEtjO1Uio-4dtWi4tKmmYZ4ThFG18PSpdmfOoPZMOPQFPwkA52ZXghp7ib_toHroxE-t6ALDpuFVsKJ6HUgqc2G60rkYaDMH448Wk3uMd2g-3NmL2jtnCfB17b7bd2u-_8JmbFA6Q5xScIdk3eyUni1Ir08r3J7RP0yWn4VnjN5zVdBjgT3it6GTmmm4EG0pZgM0sRjphs0Bz8hSF3FrIV_JphCGEr3FKk463vmhuRGDM21h8gMYaQ9Kyu86Qw"/>
+<div>
+<span class="font-orbitron font-bold text-sm tracking-wider text-white">DEVNET KRILLION</span>
+<p class="font-label-sm text-label-sm text-[#74DDF4] tracking-widest">SUB-HADAL CONSENSUS TELEMETRY</p>
+</div>
+</div>
+<div class="px-3 py-1 rounded bg-secondary/15 border border-secondary text-secondary font-orbitron font-bold text-xs sm:text-sm">
+              RANK #2 OF 16
+            </div>
+</div>
+<!-- Middle Big Impact Statement -->
+<div class="py-2 text-center sm:text-left">
+<div class="font-label-sm text-label-sm text-[#B6A4FF] tracking-widest uppercase mb-1">
+              OFFICIAL ON-CHAIN ATTESTATION
+            </div>
+<div class="font-orbitron font-black text-3xl sm:text-4xl text-white tracking-tight drop-shadow-[0_0_15px_rgba(116,221,244,0.4)]">
+              4,280<span class="text-xl text-secondary">m</span> <span class="text-secondary">SUB-HADAL DEPTH ATTAINED</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#B7C0D9] mt-2 max-w-xl">
+              Operator @krill_operator sustained 85.7% cryptographic accuracy across 7 consensus rounds in Twilight Zone verification chamber.
+            </p>
+</div>
+<!-- Bottom Proof Hash & QR / Telemetry Seal -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-outline-variant/30 bg-[#080B24]/40 -mx-6 sm:-mx-8 -mb-6 sm:-mb-8 p-4 sm:px-8">
+<div class="font-label-sm text-label-sm text-outline space-y-1 text-center sm:text-left">
+<div class="flex items-center gap-1.5 justify-center sm:justify-start">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="fingerprint">fingerprint</span>
+<span class="text-white font-mono">0x98b7...2f0a • CONSENSUS ROUNDS: 7/7</span>
+</div>
+<p class="text-xs text-outline">ED25519 VERIFIED SIGNATURE • SHA-256 ZERO KNOWLEDGE PROOF</p>
+</div>
+<!-- Telemetry Digital Seal -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded bg-[#17133B] border border-[#74DDF4]/50 shadow-[0_0_10px_rgba(116,221,244,0.2)]">
+<span class="material-symbols-outlined text-xl text-[#74DDF4]" data-icon="qr_code_2">qr_code_2</span>
+<div class="font-label-sm text-label-sm text-left">
+<span class="block text-white font-bold">TELEMETRY SEAL</span>
+<span class="block text-[9px] text-[#74DDF4]">CONFIRMED VALID</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons below share preview -->
+<div class="flex flex-col sm:flex-row items-center gap-3">
+<!-- Download PNG -->
+<button class="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#704DE2] text-white font-label-lg text-label-lg font-bold shadow-[0_0_16px_rgba(112,77,226,0.5)] hover:border hover:border-[#74DDF4] hover:shadow-[0_0_20px_rgba(116,221,244,0.5)] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+<span>DOWNLOAD PNG</span>
+</button>
+<!-- Copy Link -->
+<button class="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[#74DDF4] text-[#74DDF4] bg-[#74DDF4]/5 font-label-lg text-label-lg font-bold hover:bg-[#74DDF4]/15 active:scale-95 transition-all shadow-[0_0_12px_rgba(116,221,244,0.2)]">
+<span class="material-symbols-outlined text-xl" data-icon="link">link</span>
+<span>COPY LINK</span>
+</button>
+</div>
+</section>
+<!-- Bottom Action Navigation Buttons -->
+<section class="flex flex-col sm:flex-row items-center gap-4 pt-6 pb-2 border-t border-outline-variant/30">
+<!-- Primary: Play Again -->
+<button class="w-full sm:w-2/3 flex items-center justify-center gap-3 py-4 px-8 rounded-lg bg-[#704DE2] text-white font-orbitron font-extrabold text-lg tracking-wider border border-[#B6A4FF]/40 shadow-[0_0_24px_rgba(112,77,226,0.6)] hover:shadow-[0_0_30px_rgba(116,221,244,0.6)] hover:border-[#74DDF4] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="replay">replay</span>
+<span>PLAY AGAIN</span>
+</button>
+<!-- Secondary: Back to Lobby -->
+<button class="w-full sm:w-1/3 flex items-center justify-center gap-2 py-4 px-6 rounded-lg border border-[#74DDF4] text-[#74DDF4] bg-[#74DDF4]/5 font-orbitron font-bold text-base tracking-wide hover:bg-[#74DDF4]/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl" data-icon="meeting_room">meeting_room</span>
+<span>BACK TO LOBBY</span>
+</button>
+</section>
+</main>
+<!-- Footer Component (from Shared Components JSON) -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width border-t border-outline-variant/20 flat no shadows mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 py-8 max-w-7xl mx-auto gap-4">
+<!-- Brand & Encrypted Status -->
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary tracking-widest font-bold">DEVNET KRILLION</span>
+<span class="font-label-sm text-label-sm text-outline dark:text-outline hidden sm:inline">|</span>
+<span class="font-label-sm text-label-sm text-outline dark:text-outline">
+          © 2025 DEVNET KRILLION. ALL TELEMETRY ENCRYPTED.
+        </span>
+</div>
+<!-- Links matching JSON exactly -->
+<div class="flex items-center gap-6">
+<a class="text-secondary dark:text-secondary font-label-sm text-label-sm hover:text-secondary-fixed dark:hover:text-secondary-fixed transition-colors duration-150" href="#terminal">TERMINAL</a>
+<a class="text-outline dark:text-outline font-label-sm text-label-sm hover:text-secondary-fixed dark:hover:text-secondary-fixed transition-colors duration-150" href="#protocol">PROTOCOL</a>
+<a class="text-outline dark:text-outline font-label-sm text-label-sm hover:text-secondary-fixed dark:hover:text-secondary-fixed transition-colors duration-150" href="#network">NETWORK</a>
+<a class="text-outline dark:text-outline font-label-sm text-label-sm hover:text-secondary-fixed dark:hover:text-secondary-fixed transition-colors duration-150" href="#intelligence">INTELLIGENCE</a>
+</div>
+</div>
+</footer>
+</body></html>
