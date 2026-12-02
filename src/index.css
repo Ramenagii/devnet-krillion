@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cosmic starfield and nebula effects */
+body {
+  background-color: #080B24;
+  color: #dfe0ff;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+.cosmic-starfield {
+  background-image:
+    radial-gradient(1px 1px at 25px 35px, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 120px 80px, #74DDF4 100%, transparent),
+    radial-gradient(1px 1px at 240px 190px, #B6A4FF 100%, transparent),
+    radial-gradient(1px 1px at 310px 420px, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 70px 320px, #74DDF4 100%, transparent),
+    radial-gradient(1px 1px at 190px 490px, #F4B844 100%, transparent);
+  background-size: 350px 550px;
+}
+
+.nebula-glow {
+  background: radial-gradient(circle at 50% 20%, rgba(112, 77, 226, 0.22) 0%, rgba(116, 221, 244, 0.08) 45%, transparent 70%);
+}
+
+.nebula-sub-glow {
+  background: radial-gradient(circle at 80% 85%, rgba(112, 77, 226, 0.15) 0%, rgba(14, 17, 42, 0) 60%);
+}
+
+/* Font families */
+.font-orbitron { font-family: 'Orbitron', sans-serif; }
+.font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+.font-inter { font-family: 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -moz-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus on every interactive element */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #74DDF4;
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(112, 77, 226, 0.55);
+  color: #F7F8FF;
+}
+
+/* Slim themed scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0e112a; }
+::-webkit-scrollbar-thumb {
+  background: #352a6b;
+  border-radius: 999px;
+  border: 2px solid #0e112a;
+}
+::-webkit-scrollbar-thumb:hover { background: #704DE2; }
+
