@@ -41,7 +41,7 @@ export function DailyDive() {
       store.setDailyTimerEndsAt(Date.now() + 25000);
       store.setDailyStatus('playing');
     }
-  }, []);
+  }, [store.dailyQuestions.length, store.dailyTimerEndsAt, isComplete]);
 
   const handleSubmit = () => {
     if (!answer.trim() || !currentQuestion) return;
@@ -112,8 +112,18 @@ export function DailyDive() {
               <span className="font-orbitron text-sm font-bold" style={{ color: zone.color }}>{zone.label}</span>
             </div>
           </div>
-          <div className="flex gap-3">
-            <Button variant="primary" className="flex-1" onClick={() => navigate('/')}>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button
+              variant="primary"
+              className="flex-1"
+              onClick={() => {
+                store.resetDaily();
+                navigate('/daily');
+              }}
+            >
+              DIVE AGAIN
+            </Button>
+            <Button variant="secondary" className="flex-1" onClick={() => navigate('/')}>
               BACK TO HOME
             </Button>
           </div>

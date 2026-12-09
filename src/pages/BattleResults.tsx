@@ -3,12 +3,24 @@ import { useRef, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { useGameStore } from '@/store/gameStore';
 
 export function BattleResults() {
   const { code } = useParams();
   const navigate = useNavigate();
+  const store = useGameStore();
   const cardRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('');
+
+  const playAgain = () => {
+    store.resetBattle();
+    navigate(`/battle/${code}`);
+  };
+
+  const backToLobby = () => {
+    store.resetBattle();
+    navigate('/battle');
+  };
 
   const copyLink = async () => {
     try {
@@ -120,11 +132,11 @@ export function BattleResults() {
           {status && <p role="status" aria-live="polite" className="mt-3 text-center font-mono text-xs text-[#74DDF4]">{status}</p>}
         </Card>
 
-        <div className="flex gap-3">
-          <Button variant="primary" className="flex-1" onClick={() => navigate(`/battle/${code}`)}>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button variant="primary" className="flex-1" onClick={playAgain}>
             PLAY AGAIN
           </Button>
-          <Button variant="secondary" className="flex-1" onClick={() => navigate('/battle')}>
+          <Button variant="secondary" className="flex-1" onClick={backToLobby}>
             BACK TO LOBBY
           </Button>
         </div>
