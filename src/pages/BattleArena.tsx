@@ -204,7 +204,7 @@ export function BattleArena() {
                     <span className="shrink-0 text-[#B7C0D9]">{share}% ({entry.count}/{answers.length}) <b className={`ml-1 ${tier.color}`}>+{entry.points}m</b></span>
                   </div>
                   <div className="relative h-9 overflow-hidden rounded-lg bg-[#090c25]"><div className={`h-full min-w-8 rounded-lg ${tier.bar}`} style={{ width: `${Math.max(share, 7)}%` }} /><span className="absolute inset-0 flex items-center px-3 font-mono text-[11px] font-bold uppercase text-[#0e112a]">{index === 0 ? 'Your input · room answer' : `${tier.label} answer`}</span></div>
-                  {entry.tier === 'legendary' && <img src="/stitch/rarity-2.svg" alt="" aria-hidden="true" className="pointer-events-none absolute -right-5 -top-8 h-24 w-32 object-cover opacity-20" />}
+                  {entry.tier === 'legendary' && <img src="/stitch/rarity-2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" className="pointer-events-none absolute -right-5 -top-8 h-24 w-32 object-cover opacity-20" />}
                 </div>;
               }) : <div className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-white/10 text-center"><Activity className="mb-3 text-[#6bd5ec]" /><span className="text-sm text-[#B7C0D9]">Waiting for room answers</span></div>}
             </div>
@@ -218,7 +218,7 @@ export function BattleArena() {
               {leaderboard.slice(0, 5).map((player, index) => <div key={player.id} className={`flex items-center justify-between gap-2 rounded-xl p-3 ${player.isYou ? 'border-l-4 border-[#6bd5ec] bg-[#252842]' : 'bg-[#1b1e37]'}`}>
                 <div className="flex min-w-0 items-center gap-2.5">
                   {index < 3 ? <Medal size={18} className={index === 0 ? 'text-[#F4B844]' : index === 1 ? 'text-[#B7C0D9]' : 'text-[#d98855]'} /> : <span className="w-[18px] text-center font-mono text-xs text-[#B7C0D9]">{index + 1}</span>}
-                  <img src={player.isYou ? '/stitch/stitch-logo-avatar.jpg' : AVATARS[index % AVATARS.length]} alt="" className="h-8 w-8 rounded-full object-cover" />
+                  <img src={player.isYou ? '/stitch/stitch-logo-avatar.jpg' : AVATARS[index % AVATARS.length]} alt="" loading="lazy" decoding="async" className="h-8 w-8 rounded-full object-cover" />
                   <div className="min-w-0"><div className="flex items-center gap-1 truncate font-mono text-sm font-bold">{player.name}{player.isYou && <span className="rounded bg-[#704DE2] px-1.5 py-0.5 text-[9px] text-white">YOU</span>}</div><div className="truncate text-xs text-[#9e8be9]">{index === 0 ? 'Trench Code' : 'The Silent Engine'} · {player.depth.toLocaleString()}m</div></div>
                 </div>
                 <span className={`shrink-0 font-mono text-xs font-bold ${index === 0 ? 'text-[#F4B844]' : 'text-[#6bd5ec]'}`}>+{(store.battleAnswers.get(player.id) ?? []).slice(-1)[0]?.points ?? 10}m</span>
