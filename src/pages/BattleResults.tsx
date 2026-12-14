@@ -108,6 +108,7 @@ export function BattleResults() {
                 <div className="text-right">
                   <span className="font-mono text-sm font-bold text-[#74DDF4]">{player.depth}m</span>
                   <span className="font-mono text-[10px] text-[#938ea0] block">{player.zone}</span>
+                  <span className="font-mono text-[10px] text-[#B6A4FF] block">rarest: {player.rarest}</span>
                 </div>
               </div>
             ))}
